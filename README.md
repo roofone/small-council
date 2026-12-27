@@ -1,56 +1,112 @@
-# The Small Council for ChatGPT
+# The Small Council
 
-**Ask several AI models one question. They critique each other, vote blind, and give you a merged answer with the remaining disagreements in view.**
+**Ask several AI models one question. They critique each other, vote blind, and hand you one answer with the evidence behind it.**
 
-I’m Jamison Roof. I built the original Small Council with AI assistance to explore how people can judge an AI answer before acting on it. This edition brings the same decision pattern into ChatGPT using a read-only sample tool, an opt-in live debate tool, and a result card.
+The Small Council puts a question to GPT, Claude, Gemini and Grok. Each answers, critiques the others and flags specific claims. They vote using code names, and GPT merges the best parts into one answer. A separate pass checks for concerns that remain and points the final answer missed.
+
+One AI answer can be confident and wrong. The Small Council shows what was challenged, what held up and what is still in dispute, so a person can decide how far to trust it.
+
+![A finished sample debate showing the question, peer scores, the final answer and the original web app’s live feed](docs/images/debate.png)
+
+*A real run on a sample question in the original web app. It took 55 seconds and cost $0.25.*
+
+I'm Jamison Roof. I lead technology transformation programs, and I built this to learn first-hand what it takes to trust AI with a decision. I set the goals, decided what to measure, and changed the synthesis when blind reviews showed that people often preferred an opening answer.
+
+This repo brings the debate to ChatGPT. The [original web app](https://github.com/roofone/llm-debate) supplied the experiments and the lessons below. This edition has a [local demo](docs/SETUP.md) that runs without a key.
+
+[The question behind it](#the-question-behind-it) · [What the numbers say](#what-the-numbers-say) · [How it works](#how-it-works) · [What keeps it honest](#what-keeps-it-honest) · [Where it fails](#where-it-fails) · [What I learned](#what-i-learned) · [How I’d test it with a team](#how-id-test-it-with-a-team)
 
 ## The question behind it
 
-A single answer can sound confident while missing the most consequential point. The council makes the competing answers, critiques and rankings visible so a person can examine the evidence and make the call.
+Any team moving from trying AI to relying on it has to answer the same questions. This app is a small, working version of them.
 
-| Mode | Advisors | What runs |
-| --- | --- | --- |
-| Quick | GPT and Claude | Independent answers, synthesis, and audit |
-| Standard | GPT, Claude, and Gemini | One critique and revision round, blind peer vote, synthesis, and audit |
-| Deep | GPT, Claude, Gemini, and Grok | Two critique and revision rounds, blind peer vote, synthesis, and audit |
-
-Quick skips voting because two advisors would each have only one peer to rank. In Standard and Deep, each voter sees their peers under randomly assigned names and in a shuffled order. The application calculates the peer scores from the ballots. GPT writes the merged answer and audits it in a separate pass. The card shows the audit, unresolved disagreements and original answers alongside the synthesis.
+| Question | Answer here |
+| --- | --- |
+| What outcome matters? | An answer someone can act on, with its weak points in view |
+| Which work deserves the extra effort? | Quick, Standard and Deep modes let a person choose how much scrutiny the question deserves |
+| What does AI decide? | What to flag, how to rank the answers and what goes in the merged one |
+| What does the person keep? | The final decision, with the opening answers and disagreements available for review |
+| What evidence would justify doing more of it? | Errors avoided, points covered, cost, and which answer people prefer when they can't see its source |
 
 ## What the numbers say
 
-On the original web app, people made 13 blind comparisons. They preferred the best opening answer eight times, the merged answer three times, and saw no clear difference twice. The original scoring also marked 127 serious issues across 40 scored debates and found 114 absent from the merged answers. Those flags came from the models and their replies. Neither measure was rerun on this edition.
+From the original app’s records on December 26, 2026: 82 debates since November 9, some of them short tests. Full scoring was added later and covers 40 debates.
 
-The preference results are why the card keeps the opening answers available. Models can agree and still be wrong, and a participant may recognize another model’s writing. A separate GPT audit helps surface concerns for a person to check.
+| Measure | Result |
+| --- | --- |
+| Serious errors confirmed in the 40 scored debates | 127, of which 114 were kept out of the final answer and 13 got through |
+| Debates the app judged worth the extra cost | Standard 26 of 28, Deep 4 of 5, Quick 1 of 7 |
+| Average cost of a debate | Quick $0.09, Standard $0.74, Deep $1.14 |
+| How models scored their own answer, from 0 to 1 | 0.87 on average, compared with 0.33 for everyone else’s |
+| Which answer people picked, blind | The best single answer 8 times, the merged answer 3 times, no difference twice |
 
-## Run locally
+The last row matters most. People chose the best opening answer more often even though the app's own measures showed fewer issues in the synthesis. The merged answer lost the first five comparisons. I changed how it was written, and it won three of the next eight. That sample is too small to settle whether the change helped.
 
-Use Node.js 22.18 or newer.
+The original app called an error confirmed when its author accepted it or two models flagged it independently. These are model judgments from the original web app. The ChatGPT edition has yet to rerun the comparisons.
 
-```sh
-npm ci
-npm test
-npm start
+## How it works
+
+```mermaid
+flowchart LR
+    O["Opening answers"] --> D["Critique and revise"]
+    D --> V["Blind peer vote"]
+    V --> H["Merge"]
+    O -->|Quick| H
+    H --> C["Audit"]
+    C --> P["You decide"]
 ```
 
-Open the [local home page](http://127.0.0.1:8787/) or the [sample result card](http://127.0.0.1:8787/preview). The sample uses synthetic data and makes no model requests. The server listens on loopback and exposes a Streamable HTTP endpoint at `http://127.0.0.1:8787/mcp`.
+| Mode | Advisors | Deliberation |
+| --- | --- | --- |
+| Quick | GPT and Claude | Independent answers, synthesis and audit |
+| Standard | GPT, Claude and Gemini | One critique and revision round, then a peer vote |
+| Deep | GPT, Claude, Gemini and Grok | Two critique and revision rounds, then a peer vote |
 
-To try it in a supported ChatGPT workspace, connect that endpoint through a private Secure MCP Tunnel, then add it under **Add custom MCP server** and ask **“Preview The Small Council.”** Public hosting would require an authenticated access layer before enabling paid model calls. See [Connect and test your plugin](https://developers.openai.com/plugins/deploy/connect-chatgpt) and [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels).
+The ChatGPT result card shows the merged answer, disagreements and audit. Expand it to read the opening answers, revisions, flags and ballots. Quick skips peer voting because each advisor would have only one peer to rank.
 
-### Enable live debates
+![Original web app’s flagged claims, reply from the author and dispute status](docs/images/flagged-errors.png)
 
-Create a spending-limited OpenRouter key. Copy `.env.example` to `.env`, set `COUNCIL_ENABLE_LIVE=1` and set `OPENROUTER_API_KEY` locally. Start with:
+*In the original app, the model that wrote an answer could dispute a flag, and the person could record their own judgment. The ChatGPT card shows the claim and the concern so the person can inspect them.*
 
-```sh
-node --env-file=.env server.mjs
-```
+## What keeps it honest
 
-Refresh the MCP connection to discover `run_small_council`. Try **“Run a Quick Small Council on how to test whether meeting summaries save time.”** This edition uses the original project’s OpenRouter model aliases. Provider routing asks for endpoints that deny data collection. Check OpenRouter and the selected providers’ policies before sending sensitive content.
+| Risk | What the ChatGPT edition does |
+| --- | --- |
+| Models favor a brand or themselves | Answers get random code names and a voter only ranks peers |
+| The first answer read gets an advantage | Each voter gets its own shuffled order |
+| A critique sounds right but needs evidence | Advisors point to specific claims and explain their concerns |
+| The merged answer repeats an error | GPT receives the flagged claims during synthesis and checks the result in a separate audit pass |
+| Costs run away | Live mode is opt-in, one debate runs at a time, and the app limits calls, completion length and elapsed time |
+| People share more context than needed | The tool accepts one text question; live mode sends it to OpenRouter and the selected providers, and the app keeps no server-side history |
 
-## Data and safeguards
+## Where it fails
 
-- Live runs send the submitted question and the material required for each round to OpenRouter and participating providers. The app keeps no database, history, or telemetry. The ChatGPT host and upstream providers have their own data-handling policies.
-- The app accepts text-only questions up to 2,000 characters and limits request bodies and provider completion sizes. It runs one live debate at a time, with a 90-second limit and no automatic retries. Quick, Standard and Deep use at most 4, 11 and 18 model calls.
-- The result card renders text as text. The server rejects requests with a foreign host or browser origin. Demo mode exposes no tool that can spend model credits.
-- The current scope is opening answers, critiques and revisions, a peer vote, synthesis, and audit. Web search, attachments, saved projects, and the original Stats page require additional work.
+- Models can agree and all be wrong. The audit is another GPT pass, and claims that matter still need outside verification.
+- A model may recognize a rival by its writing style, whatever the label says.
+- Quick mode rarely earned its extra cost in the original data. The larger modes take longer and use more calls.
+- A provider timeout or invalid reply can stop a live run. The local integration tests use mocked providers.
+- The original web app has search, project files, saved history and a stats dashboard. The ChatGPT prototype focuses on the debate and its result card.
 
-[Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution.
+## What I learned
+
+- **Match the effort to the stakes.** Choosing which work deserves the full process mattered more than improving the process.
+- **Measure what people choose.** The blind comparison showed me that the merged answers needed work even when the app’s own verdict looked good.
+- **Keep self-votes out of the score.** Every model tested scored its own answer above the average it gave the others.
+- **Check what speed costs.** Giving one model less time to think saved about 13 seconds a round, and its peer score fell from 0.21 to 0.08. I put it back.
+- **Show the work while people wait.** The original live feed let people see what was being challenged. The ChatGPT prototype brings that evidence into the result card.
+
+## How I’d test it with a team
+
+Start with one repeatable decision, such as whether a knowledge-base article is ready to publish. The team that owns the workflow would define what counts as a serious error and record the review time and defect rate for its current process.
+
+Compare one model answer with the council answer on the same set of approved sample tasks. Ask the reviewers to judge them blind and record which they would use, what needed correction, and how long review took. The workflow owner would keep sign-off and decide whether any quality gain justified the extra review time and model cost. This is a proposed pilot.
+
+## How it was built
+
+I set the goals, made the product and risk decisions, and tested the original. I used AI to help implement both editions. The [MCP server](server.mjs) calls the [council workflow](council.mjs) through OpenRouter and returns an [inline result card](widget.html).
+
+## Run it
+
+The [setup guide](docs/SETUP.md) covers the local home page, synthetic sample, live model configuration and ChatGPT connection. This edition is ready to run locally.
+
+[Apache License 2.0](LICENSE) · [Notice and attribution](NOTICE)
