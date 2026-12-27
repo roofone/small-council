@@ -1,5 +1,9 @@
 # The Small Council
 
+![JavaScript](https://img.shields.io/badge/JavaScript-Node.js-blue)
+![ChatGPT MCP](https://img.shields.io/badge/ChatGPT-MCP-412991)
+![OpenRouter](https://img.shields.io/badge/Models-OpenRouter-6366f1)
+
 **Ask several AI models one question. They critique each other, vote blind, and hand you one answer with the evidence behind it.**
 
 The Small Council puts a question to GPT, Claude, Gemini and Grok. Each answers, critiques the others and flags specific claims. They vote using code names, and GPT merges the best parts into one answer. A separate pass checks for concerns that remain and points the final answer missed.
