@@ -14,7 +14,7 @@ One AI answer can be confident and wrong. The Small Council shows what was chall
 
 *A real run on a sample question in the original web app. It took 55 seconds and cost $0.25.*
 
-I'm Jamison Roof. I lead technology transformation programs, and I built this to learn first-hand what it takes to trust AI with a decision. I set the goals, decided what to measure, and changed the synthesis when blind reviews showed that people often preferred an opening answer.
+I lead technology transformation programs, and I built this to learn first-hand what it takes to trust AI with a decision. I set the goals, decided what to measure, and changed the synthesis when blind reviews showed that people often preferred an opening answer.
 
 The [original web app](https://github.com/roofone/llm-debate) supplied the experiments and the lessons below.
 
