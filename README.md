@@ -1,12 +1,12 @@
-# The Small Council
+# The Small Council for ChatGPT
 
-![JavaScript](https://img.shields.io/badge/JavaScript-Node.js-blue)
+![JavaScript and Node.js](https://img.shields.io/badge/JavaScript-Node.js-blue)
 ![ChatGPT MCP](https://img.shields.io/badge/ChatGPT-MCP-412991)
 ![OpenRouter](https://img.shields.io/badge/Models-OpenRouter-6366f1)
 
 **Ask several AI models one question. They critique each other, vote blind, and hand you one answer with the evidence behind it.**
 
-The Small Council puts a question to GPT, Claude, Gemini and Grok. Each answers, critiques the others and flags specific claims. They vote using code names, and GPT merges the best parts into one answer. A separate pass checks for concerns that remain and points the final answer missed.
+The Small Council puts a question to GPT, Claude, Gemini and Grok. Each answers, critiques the others and flags specific claims. They vote using code names, and GPT merges the best parts into one answer. A separate pass checks for concerns that remain and points the final answer missed. In ChatGPT, the answer, disagreements and audit appear in one result card.
 
 One AI answer can be confident and wrong. The Small Council shows what was challenged, what held up and what is still in dispute, so a person can decide how far to trust it.
 
@@ -16,9 +16,19 @@ One AI answer can be confident and wrong. The Small Council shows what was chall
 
 I'm Jamison Roof. I lead technology transformation programs, and I built this to learn first-hand what it takes to trust AI with a decision. I set the goals, decided what to measure, and changed the synthesis when blind reviews showed that people often preferred an opening answer.
 
-This repo brings the debate to ChatGPT. The [original web app](https://github.com/roofone/llm-debate) supplied the experiments and the lessons below. This edition has a [local demo](docs/SETUP.md) that runs without a key.
+The [original web app](https://github.com/roofone/llm-debate) supplied the experiments and the lessons below.
 
-[The question behind it](#the-question-behind-it) · [What the numbers say](#what-the-numbers-say) · [How it works](#how-it-works) · [What keeps it honest](#what-keeps-it-honest) · [Where it fails](#where-it-fails) · [What I learned](#what-i-learned) · [How I’d test it with a team](#how-id-test-it-with-a-team)
+[Small Council in ChatGPT](#small-council-in-chatgpt) · [The question behind it](#the-question-behind-it) · [What the numbers say](#what-the-numbers-say) · [How it works](#how-it-works) · [What keeps it honest](#what-keeps-it-honest) · [Where it fails](#where-it-fails) · [What I learned](#what-i-learned) · [How I’d test it with a team](#how-id-test-it-with-a-team)
+
+## Small Council in ChatGPT
+
+Ask a question in chat and open the result card to see the merged answer, disagreements and audit. Expand the underlying answers, critiques and votes to see how the council got there.
+
+![The Small Council result card with a merged answer, a disagreement and two audit findings](docs/images/chatgpt-result.png)
+
+*Local preview of the ChatGPT result card using a synthetic meeting-summary example.*
+
+The [local demo](docs/SETUP.md#local-demo) runs without an API key. Live debates can be enabled with a spending-limited OpenRouter key. This edition is a local prototype.
 
 ## The question behind it
 
@@ -66,7 +76,7 @@ flowchart LR
 | Standard | GPT, Claude and Gemini | One critique and revision round, then a peer vote |
 | Deep | GPT, Claude, Gemini and Grok | Two critique and revision rounds, then a peer vote |
 
-The ChatGPT result card shows the merged answer, disagreements and audit. Expand it to read the opening answers, revisions, flags and ballots. Quick skips peer voting because each advisor would have only one peer to rank.
+Quick skips peer voting because each advisor would have only one peer to rank.
 
 ![Original web app’s flagged claims, reply from the author and dispute status](docs/images/flagged-errors.png)
 
@@ -111,6 +121,8 @@ I set the goals, made the product and risk decisions, and tested the original. I
 
 ## Run it
 
-The [setup guide](docs/SETUP.md) covers the local home page, synthetic sample, live model configuration and ChatGPT connection. This edition is ready to run locally.
+The [setup guide](docs/SETUP.md) covers the local home page, synthetic sample, live model configuration and ChatGPT connection.
+
+## License
 
 [Apache License 2.0](LICENSE) · [Notice and attribution](NOTICE)
