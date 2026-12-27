@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Small Council | Jamison Roof</title>
+<style>
+:root { color-scheme: light; color: #24201b; background: #f5f0e6; font: 1rem/1.65 system-ui, sans-serif; }
+body { margin: 0; border-top: 6px solid #743a2d; }
+main { width: min(100% - 2rem, 49rem); margin: 0 auto; }
+header { padding: clamp(2.5rem, 7vw, 5rem) 0 1.25rem; }
+h1, h2 { font-family: Georgia, serif; line-height: 1.12; }
+h1 { margin: 0; font-size: clamp(2.8rem, 9vw, 5.4rem); letter-spacing: -.045em; }
+h2 { font-size: 1.8rem; }
+p { max-width: 67ch; }
+.lede { font-size: 1.25rem; max-width: 48ch; }
+a { color: #743a2d; }
+.button { display: inline-block; background: #743a2d; color: #fff; padding: .65rem 1rem; border-radius: .25rem; font-weight: 650; text-decoration: none; }
+a:focus-visible { outline: 3px solid #743a2d; outline-offset: 4px; }
+section, footer { border-top: 1px solid #cfc1ae; padding: .8rem 0 1.6rem; }
+li + li { margin-top: .45rem; }
+footer { color: #50483e; }
+</style>
+<main>
+  <header>
+    <p>Jamison Roof</p>
+    <h1>The Small Council</h1>
+    <p class="lede">Ask several AI models one question. See where they agree, what they challenge, and which concerns survive the final answer.</p>
+    <a class="button" href="/preview">View a sample council result</a>
+  </header>
+  <section>
+    <h2>What the council does</h2>
+    <ol>
+      <li>GPT, Claude and, in the larger modes, Gemini and Grok answer independently.</li>
+      <li>In Standard and Deep, advisors critique each other’s answers under code names, revise, and rank their peers.</li>
+      <li>GPT merges the answers and audits the synthesis for remaining concerns and missed points.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>What I learned from the original</h2>
+    <p>In 13 blind comparisons on the original web app, people preferred the best opening answer eight times and the merged answer three times. Two comparisons had no clear preference. That result made me treat the synthesis as an option and keep the underlying answers visible.</p>
+    <p>The models can share a mistake, and a model may recognize a peer’s writing. The audit surfaces issues to check. A person still decides what to trust.</p>
+  </section>
+  <section>
+    <h2>The ChatGPT edition</h2>
+    <p>I built and tested the original with AI assistance. This edition exposes the debate through MCP and an inline result card. The sample uses invented data and makes no model calls. Live mode sends the submitted question to OpenRouter and participating providers after it is explicitly enabled.</p>
+  </section>
+  <footer>Personal project by Jamison Roof.</footer>
+</main>
+</html>
