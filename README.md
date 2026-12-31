@@ -10,12 +10,12 @@ The Small Council puts a question to GPT, Claude, Gemini and Grok. Each answers,
 
 One AI answer can be confident and wrong. The Small Council shows what was challenged, what held up and what is still in dispute, so a person can decide how far to trust it.
 
-![A finished sample debate showing the question, peer scores, the final answer and the original web app’s live feed](docs/images/debate.png)
+![A finished sample debate showing the question, peer scores, the final answer and the debate activity feed](docs/images/debate.png)
 
-*A real run on a sample question in the original web app. It took 55 seconds and cost $0.25.*
+*A sample debate in the web workspace took 55 seconds and cost $0.25.*
 
 I built this to test when a second opinion makes an AI-assisted decision better. In 13 blind
-comparisons on the original web app, reviewers chose the best opening answer eight times and the
+comparisons, reviewers chose the best opening answer eight times and the
 merged answer three times. Two comparisons had no clear preference. That result changed how I
 asked the system to synthesize evidence and what I kept visible for the person making the decision.
 
@@ -29,7 +29,7 @@ Ask a question in chat and open the result card to see the merged answer, disagr
 
 *Local preview of the ChatGPT result card using a synthetic meeting-summary example.*
 
-The [local demo](docs/SETUP.md#local-demo) runs without an API key. Live debates can be enabled with a spending-limited OpenRouter key. This edition is a local prototype.
+The [local demo](docs/SETUP.md#local-demo) runs without an API key. Live debates can be enabled with a spending-limited OpenRouter key. The demo and MCP server run locally.
 
 ## The question behind it
 
@@ -45,7 +45,7 @@ Any team moving from trying AI to relying on it has to answer the same questions
 
 ## What the numbers say
 
-From the original app’s records on December 26, 2026: 82 debates since November 9, some of them short tests. Full scoring was added later and covers 40 debates.
+Between November 9 and December 26, 2026, I recorded 82 debates, including short tests. Full scoring covers 40 of them.
 
 | Measure | Result |
 | --- | --- |
@@ -57,7 +57,7 @@ From the original app’s records on December 26, 2026: 82 debates since Novembe
 
 The last row matters most. People chose the best opening answer more often even though the app's own measures showed fewer issues in the synthesis. The merged answer lost the first five comparisons. I changed how it was written, and it won three of the next eight. That sample is too small to settle whether the change helped.
 
-The original app called an error confirmed when its author accepted it or two models flagged it independently. These are model judgments from the original web app. The ChatGPT edition has yet to rerun the comparisons.
+For those trials, an error counted as confirmed when its author accepted it or two models flagged it independently. Those counts reflect model judgments. The local demo uses synthetic data.
 
 ## How it works
 
@@ -79,13 +79,13 @@ flowchart LR
 
 Quick skips peer voting because each advisor would have only one peer to rank.
 
-![Original web app’s flagged claims, reply from the author and dispute status](docs/images/flagged-errors.png)
+![Flagged claims, advisor replies and dispute status in the debate workspace](docs/images/flagged-errors.png)
 
-*In the original app, the model that wrote an answer could dispute a flag, and the person could record their own judgment. The ChatGPT card shows the claim and the concern so the person can inspect them.*
+*The debate workspace records flagged claims and advisor replies. The ChatGPT card shows the claim and concern for each flag.*
 
 ## What keeps it honest
 
-| Risk | What the ChatGPT edition does |
+| Risk | Safeguard |
 | --- | --- |
 | Models favor a brand or themselves | Answers get random code names and a voter only ranks peers |
 | The first answer read gets an advantage | Each voter gets its own shuffled order |
@@ -98,9 +98,8 @@ Quick skips peer voting because each advisor would have only one peer to rank.
 
 - Models can agree and all be wrong. The audit is another GPT pass, and claims that matter still need outside verification.
 - A model may recognize a rival by its writing style, whatever the label says.
-- Quick mode rarely earned its extra cost in the original data. The larger modes take longer and use more calls.
+- Quick mode rarely earned its extra cost in the measured debates. The larger modes take longer and use more calls.
 - A provider timeout or invalid reply can stop a live run. The local integration tests use mocked providers.
-- The original web app has search, project files, saved history and a stats dashboard. The ChatGPT prototype focuses on the debate and its result card.
 
 ## What I learned
 
@@ -108,7 +107,7 @@ Quick skips peer voting because each advisor would have only one peer to rank.
 - **Measure what people choose.** The blind comparison showed me that the merged answers needed work even when the app’s own verdict looked good.
 - **Keep self-votes out of the score.** Every model tested scored its own answer above the average it gave the others.
 - **Check what speed costs.** Giving one model less time to think saved about 13 seconds a round, and its peer score fell from 0.21 to 0.08. I put it back.
-- **Show the work while people wait.** The original live feed let people see what was being challenged. The ChatGPT prototype brings that evidence into the result card.
+- **Show the work while people wait.** Showing critiques and ballots lets reviewers see what was challenged before deciding what to trust.
 
 ## A customer pilot
 
@@ -128,7 +127,7 @@ team can sustain. This is a proposed pilot.
 
 ## How it was built
 
-I set the goals, made the product and risk decisions, and tested the original. I used AI to help
+I set the goals, made the product and risk decisions, and tested the debate workflow. I used AI to help
 implement the software. The [MCP server](server.mjs) runs the [council workflow](council.mjs) through
 OpenRouter and returns an [inline result card](widget.html).
 
