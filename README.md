@@ -1,10 +1,10 @@
-# The Small Council for ChatGPT
+# The Small Council
 
 ![JavaScript and Node.js](https://img.shields.io/badge/JavaScript-Node.js-blue)
 ![ChatGPT MCP](https://img.shields.io/badge/ChatGPT-MCP-412991)
 ![OpenRouter](https://img.shields.io/badge/Models-OpenRouter-6366f1)
 
-**Ask several AI models one question. They critique each other, vote blind, and hand you one answer with the evidence behind it.**
+**Ask several AI models one question. See where they disagree and what a person should check before acting.**
 
 The Small Council puts a question to GPT, Claude, Gemini and Grok. Each answers, critiques the others and flags specific claims. They vote using code names, and GPT merges the best parts into one answer. A separate pass checks for concerns that remain and points the final answer missed. In ChatGPT, the answer, disagreements and audit appear in one result card.
 
@@ -14,11 +14,12 @@ One AI answer can be confident and wrong. The Small Council shows what was chall
 
 *A real run on a sample question in the original web app. It took 55 seconds and cost $0.25.*
 
-I lead technology transformation programs, and I built this to learn first-hand what it takes to trust AI with a decision. I set the goals, decided what to measure, and changed the synthesis when blind reviews showed that people often preferred an opening answer.
+I built this to test when a second opinion makes an AI-assisted decision better. In 13 blind
+comparisons on the original web app, reviewers chose the best opening answer eight times and the
+merged answer three times. Two comparisons had no clear preference. That result changed how I
+asked the system to synthesize evidence and what I kept visible for the person making the decision.
 
-The [original web app](https://github.com/roofone/llm-debate) supplied the experiments and the lessons below.
-
-[Small Council in ChatGPT](#small-council-in-chatgpt) · [The question behind it](#the-question-behind-it) · [What the numbers say](#what-the-numbers-say) · [How it works](#how-it-works) · [What keeps it honest](#what-keeps-it-honest) · [Where it fails](#where-it-fails) · [What I learned](#what-i-learned) · [How I’d test it with a team](#how-id-test-it-with-a-team)
+[Small Council in ChatGPT](#small-council-in-chatgpt) · [The question behind it](#the-question-behind-it) · [What the numbers say](#what-the-numbers-say) · [How it works](#how-it-works) · [What keeps it honest](#what-keeps-it-honest) · [Where it fails](#where-it-fails) · [What I learned](#what-i-learned) · [A customer pilot](#a-customer-pilot)
 
 ## Small Council in ChatGPT
 
@@ -109,15 +110,27 @@ Quick skips peer voting because each advisor would have only one peer to rank.
 - **Check what speed costs.** Giving one model less time to think saved about 13 seconds a round, and its peer score fell from 0.21 to 0.08. I put it back.
 - **Show the work while people wait.** The original live feed let people see what was being challenged. The ChatGPT prototype brings that evidence into the result card.
 
-## How I’d test it with a team
+## A customer pilot
 
-Start with one repeatable decision, such as whether a knowledge-base article is ready to publish. The team that owns the workflow would define what counts as a serious error and record the review time and defect rate for its current process.
+I’d start with one decision the customer’s team makes often, such as whether a knowledge-base
+article is ready to publish. The goal would be fewer serious defects with a review workload the
+team can sustain. This is a proposed pilot.
 
-Compare one model answer with the council answer on the same set of approved sample tasks. Ask the reviewers to judge them blind and record which they would use, what needed correction, and how long review took. The workflow owner would keep sign-off and decide whether any quality gain justified the extra review time and model cost. This is a proposed pilot.
+1. **Agree on the baseline.** The executive sponsor and workflow owner pick a small set of approved
+   sample articles. The people who review them define what counts as a serious defect and record
+   the current review time, corrections, and defects that made it through.
+2. **Compare on the same work.** Give reviewers a single-model answer and a council answer in
+   random order. Track which they would act on, what needed correction, and how long review took.
+   The workflow owner keeps publication approval.
+3. **Decide whether to expand.** Agree on acceptable defect, time and cost thresholds before the
+   trial. At the review, look at the failures with the team doing the work and choose whether to
+   expand, revise the workflow, or stop.
 
 ## How it was built
 
-I set the goals, made the product and risk decisions, and tested the original. I used AI to help implement both editions. The [MCP server](server.mjs) calls the [council workflow](council.mjs) through OpenRouter and returns an [inline result card](widget.html).
+I set the goals, made the product and risk decisions, and tested the original. I used AI to help
+implement the software. The [MCP server](server.mjs) runs the [council workflow](council.mjs) through
+OpenRouter and returns an [inline result card](widget.html).
 
 ## Run it
 

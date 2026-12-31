@@ -1,4 +1,4 @@
-# Run The Small Council for ChatGPT
+# Run The Small Council
 
 ## Local demo
 
